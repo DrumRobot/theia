@@ -19,7 +19,7 @@ import { ILogger } from '@theia/core/lib/common/logger';
 import { McpServer, RegisteredTool, RegisteredPrompt, RegisteredResource } from '@modelcontextprotocol/sdk/server/mcp.js';
 import type { ReadResourceResult } from '@modelcontextprotocol/sdk/types.js';
 import { MCPToolFrontendDelegate } from '../common/mcp-tool-delegate';
-import z from 'zod';
+import { z } from 'zod';
 
 /**
  * Manages the registration and delegation of frontend MCP contributions
@@ -164,8 +164,8 @@ export class MCPFrontendContributionManager {
                     {
                         description: tool.description ?? '',
                         inputSchema: z
-                            .object(tool.inputSchema.properties)
-                            .required(tool.inputSchema.required || {})
+                            .object(tool.inputSchema.properties ?? {})
+                            .required(tool.inputSchema.required ?? {})
                     },
                     async args => {
                         try {
